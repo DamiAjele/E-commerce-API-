@@ -1,0 +1,13 @@
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+dotenv.config();
+
+const generateAcessToken = (user) => {
+  const token = jwt.sign({ _id: user._id.toString() }, process.env.JWT_SECRET, {
+    expiresIn: "1h",
+  });
+
+  return token;
+};
+
+export default generateAcessToken;
